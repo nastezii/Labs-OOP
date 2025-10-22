@@ -1,7 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using System.Windows.Input;
 
 namespace lab_1
@@ -9,6 +8,7 @@ namespace lab_1
     public class Work2ViewModel : INotifyPropertyChanged
     {
         private readonly Action<int> _publishNumber;
+        private readonly Action _cancel;
         private int _selectedNumber = 1;
 
         public int SelectedNumber
@@ -27,16 +27,17 @@ namespace lab_1
         public ICommand OkCommand { get; }
         public ICommand CancelCommand { get; }
 
-        public Work2ViewModel(Action<int> publishNumber)
+        public Work2ViewModel(Action<int> publishNumber, Action cancel)
         {
             _publishNumber = publishNumber ?? throw new ArgumentNullException(nameof(publishNumber));
+            _cancel = cancel ?? (() => { });
 
             OkCommand = new RelayCommand(
-                p => { _publishNumber(SelectedNumber); (p as Window)?.Close(); },
+                _ => _publishNumber(SelectedNumber),
                 _ => SelectedNumber >= 1 && SelectedNumber <= 100
             );
 
-            CancelCommand = new RelayCommand(p => (p as Window)?.Close());
+            CancelCommand = new RelayCommand(_ => _cancel());
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

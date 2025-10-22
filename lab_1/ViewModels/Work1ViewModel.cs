@@ -1,7 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using System.Windows.Input;
 
 namespace lab_1
@@ -9,6 +8,7 @@ namespace lab_1
     public class Work1ViewModel : INotifyPropertyChanged
     {
         private readonly Action<string> _publishText;
+        private readonly Action _cancel;
         private string _inputText;
 
         public string InputText
@@ -26,16 +26,17 @@ namespace lab_1
         public ICommand OkCommand { get; }
         public ICommand CancelCommand { get; }
 
-        public Work1ViewModel(Action<string> publishText)
+        public Work1ViewModel(Action<string> publishText, Action cancel)
         {
             _publishText = publishText ?? throw new ArgumentNullException(nameof(publishText));
+            _cancel = cancel ?? (() => { });
 
             OkCommand = new RelayCommand(
-                p => { _publishText(InputText); (p as Window)?.Close(); },
+                _ => _publishText(InputText),
                 _ => !string.IsNullOrWhiteSpace(InputText)
             );
 
-            CancelCommand = new RelayCommand(p => (p as Window)?.Close());
+            CancelCommand = new RelayCommand(_ => _cancel());
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

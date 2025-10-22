@@ -55,18 +55,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="Services\IWindowNavigator.cs" />
     <Compile Include="ViewModels\MainWindowViewModel.cs" />
     <Compile Include="Commands\RelayCommand.cs" />
-    <Compile Include="Services\WindowNavigator.cs" />
+    <Compile Include="ViewModels\MeinMenuViewModel.cs" />
     <Compile Include="ViewModels\Work1ViewModel.cs" />
-    <Compile Include="Views\Work1Window.xaml.cs">
-      <DependentUpon>Work1Window.xaml</DependentUpon>
-    </Compile>
     <Compile Include="ViewModels\Work2ViewModel.cs" />
-    <Compile Include="Views\Work2Window.xaml.cs">
-      <DependentUpon>Work2Window.xaml</DependentUpon>
-    </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -79,14 +72,6 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Views\Work1Window.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\Work2Window.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -114,5 +99,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
